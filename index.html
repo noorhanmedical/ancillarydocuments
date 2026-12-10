@@ -502,6 +502,9 @@ details.more{position:relative}details.more>summary{list-style:none;cursor:point
 .toast{z-index:95}
 .axd-pt{padding:11px 12px 11px 14px;gap:8px}.axd-pt .m{font-size:10.5px;letter-spacing:-.01em;white-space:normal;overflow:visible}
 .bcirc .pmark{margin-left:1px}
+.fab.regen{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.nbtns .bcirc.need{background:var(--bronze);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--bronze) 28%,transparent)}
+.note.regen{display:flex;align-items:center;gap:10px}.note.regen span{flex:1}.note.regen .btn{flex:none}
 .ehrep{padding:12px}.ehrep .repwin{max-width:none;box-shadow:none}.ehrep .repscroll{height:72vh;min-height:360px}.ehrep>.paper{box-shadow:none;border:0;padding:8px}
 .nbtns{position:absolute;top:16px;right:16px;z-index:4;display:flex;align-items:flex-start;gap:8px}
 .nbtns .ndl,.nbtns .nedit,.paper.hasedit .nbtns .ndl{position:static}
@@ -1223,7 +1226,8 @@ function checklistNodes(r){const n=S.notes[r.key],dc=denialCard(r),d=denialOf(r)
       !locked&&!c.denialList&&c.specifics.length<6?h("div",{class:"denn",text:"Press Build checklist for denied CPTs above for the full list of what to check."}):null);};
   const ckKey=c=>r.key+"|"+c,isOpen=(c,den)=>S.ck[ckKey(c)]!=null?S.ck[ckKey(c)]:(S.ckAll||den),flip=(c,den)=>{S.ck[ckKey(c)]=!isOpen(c,den);S.edit=null;render();};
   out.push(h("div",{class:"ckbar"},h("span",{class:"hint",text:n.components.length+" components · "+(n.components.length-none)+" with a documented basis"+(none?" · "+none+" without":"")}),h("span",{class:"sp"}),h("button",{class:"axd-link2",type:"button",onclick:()=>{S.ckAll=!S.ckAll;S.ck={};S.edit=null;render();}},S.ckAll?"Collapse all":"Expand all")));
-  if(!locked&&JSON.stringify(n.ticks||{})!==(n.usedTicks||"{}"))out.push(h("p",{class:"note warn",style:"margin:0 0 8px",text:"Checked items have changed since this note was written. Regenerate to include them."}));
+  if(needsRegen(r))out.push(h("div",{class:"note warn regen",style:"margin:0 0 8px"},h("span",{text:"Checked items have changed since this note was written. Check as many as you need, then regenerate. The note cannot be submitted until you do."}),
+    h("button",{class:"btn sm",type:"button",disabled:!CAP.sample||!!(S.gen[r.key]||{}).busy,onclick:()=>genOne(r)},(S.gen[r.key]||{}).busy?"Writing\u2026":"Regenerate")));
   n.components.slice().sort((a,b)=>d.isDenied(b.cpt)-d.isDenied(a.cpt)).forEach(c=>{const ticks=(n.ticks||{})[c.cpt]||[],den=d.isDenied(c.cpt),items=locked&&!den?ticks:c.specifics.concat(ticks.filter(x=>!c.specifics.includes(x)));
     const open=isOpen(c.cpt,den);
     out.push(h("div",{class:"q"+(den?" den":"")+(open?"":" shut")},h("div",{class:"qh",role:"button",tabindex:"0","aria-expanded":String(open),onclick:()=>flip(c.cpt,den),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(c.cpt,den);}}},h("span",{class:"cpt",text:c.cpt}),h("b",{style:"font-weight:600",text:c.label}),h("span",{class:"sp"}),den?h("span",{class:"pill bad",text:"Denied"}):d.flagged&&d.paid.includes(c.cpt)?h("span",{class:"pill ok",text:"Paid"}):null,
@@ -1339,7 +1343,7 @@ function chartBody(r){const sec=(label,text)=>h("details",{class:"cref",open:S.c
   const icd=icdForRow(r);
   return [h("p",{class:"hint",style:"margin:0 0 8px",text:"From the billing sheet, to check the note against."}),sec("Dx",r.dx),sec("Hx",r.hx),sec("Rx",r.rx),sec("Problem list",r.problems),
     h("details",{class:"cref",open:S.cref.ICD!==false,ontoggle:e=>{S.cref.ICD=e.target.open;}},h("summary",null,h("b",{text:"ICD codes"}),h("span",{class:"hint",text:icd.length?"":"None listed"})),icd.length?h("ul",{class:"icd",style:"margin:6px 0 0"},icd.map(x=>h("li",null,h("code",{text:x.code}),h("span",{text:x.desc})))):null)];}
-function sideNodes(fac,r){const n=S.notes[r.key],g=S.gen[r.key]||{},pending=n&&!isLocked(n)&&JSON.stringify(n.ticks||{})!==(n.usedTicks||"{}");
+function sideNodes(fac,r){const n=S.notes[r.key],g=S.gen[r.key]||{},pending=needsRegen(r);
   const cards=[refPanel(r)];
   cards.push(h("div",{class:"card"},h("h4",{text:"On file in Google Drive"}),h("div",{style:"display:flex;flex-direction:column;gap:4px"},
       ext(r.reportUrl,"Report")||h("span",{class:"hint",text:"No report linked"}),ext(r.orderUrl,"Original order form"),ext(r.procUrl,"Original procedure note"),ext(r.billingUrl,"Billing document"))));
@@ -1480,7 +1484,7 @@ function plexusMark(){const ns="http://www.w3.org/2000/svg",el=document.createEl
 function genCirc(r){const n=S.notes[r.key],g=S.gen[r.key]||{};if(!n||isLocked(n))return null;
   if(g.busy)return h("button",{class:"bcirc busy",type:"button","aria-label":"Stop writing the order note",title:"Writing the order note. Click to stop.",onclick:()=>g.ctl&&g.ctl.abort()},icon("M7 7h10v10H7z"));
   const lab="Regenerate order note";
-  return h("button",{class:"bcirc",type:"button","aria-label":lab,title:!CAP.sample?"Asking Claude is not available in this view.":n.edited?lab+". This note has hand edits: regenerating replaces the three rationale sections and the checklist basis text.":lab,disabled:!CAP.sample,onclick:()=>genOne(r)},plexusMark());}
+  return h("button",{class:"bcirc"+(needsRegen(r)?" need":""),type:"button","aria-label":lab,title:!CAP.sample?"Asking Claude is not available in this view.":n.edited?lab+". This note has hand edits: regenerating replaces the three rationale sections and the checklist basis text.":lab,disabled:!CAP.sample,onclick:()=>genOne(r)},plexusMark());}
 function nbtns(){const k=[].slice.call(arguments).filter(Boolean);return k.length?h("div",{class:"nbtns",style:"--k:"+k.length},k):null;}
 function genBtn(r,cls){const n=S.notes[r.key],g=S.gen[r.key]||{};if(isLocked(n))return null;
   return g.busy?h("button",{class:"btn "+(cls||""),type:"button",onclick:()=>g.ctl&&g.ctl.abort()},"Writing… Stop")
@@ -1508,7 +1512,7 @@ function patientView(){const r=curRow(),fac=facOf(r.fac),pts=patientsOf(r.fac),p
             h("small",{text:(i+1)+" of "+pts.length}),
             h("button",{class:"bcirc",type:"button","aria-label":"Next patient",disabled:i>=pts.length-1,title:i<pts.length-1?"Next patient: "+pts[i+1].name:"",onclick:()=>choosePatient(pts[i+1])},icon("M9 6l6 6-6 6"))))),
       h("div",{class:"axd-tabs",role:"tablist","aria-label":"Document type"},tabs.map(t=>h("button",{type:"button",role:"tab","aria-selected":String(S.tab===t[0]),onclick:()=>{S.tab=t[0];S.signing=null;render();}},t[1]+(t[0]==="order"||t[0]==="proc"?" \u00b7 "+r.test:"")))),
-      (n=>{const run=S.subRun;if(S.tab==="order"&&n&&!isLocked(n))return h("button",{class:"fab",type:"button",disabled:!!run,onclick:()=>submitNotes([r])},run?"Sending to Drive…":"Submit draft");
+      (n=>{const run=S.subRun;if(S.tab==="order"&&n&&!isLocked(n)){const stale=needsRegen(r),busy=!!(S.gen[r.key]||{}).busy;return h("button",{class:"fab"+(stale?" regen":""),type:"button",disabled:!!run||busy,title:stale?"Checked items changed. Regenerate the note before submitting.":"",onclick:()=>stale?regenPrompt([r]):submitNotes([r])},run?"Sending to Drive…":busy?"Writing the note…":stale?"Regenerate to submit":"Submit draft");}
         if(S.tab==="proc"&&procOf(r)&&!procDone(r))return h("button",{class:"fab",type:"button",disabled:!!run||!(n&&n.submitted),title:n&&n.submitted?"":"Submit the order note first. The procedure note carries an exact copy of it.",onclick:()=>submitProc(r)},run?"Sending to Drive…":n&&n.submitted?"Submit draft":"Submit order note first");return null;})(S.notes[r.key]),
       h("div",{class:"axd-scroll",id:"stage"},S.tab==="order"?orderTab(fac,r):S.tab==="proc"?procTab(fac,r):chartTab(r))))];
 }
@@ -1557,7 +1561,7 @@ const who=()=>({at:new Date().toISOString(),by:S.me||""});
 function claimIssue(r,x){const k=claimChecks(r,x);if(k.empty)return {r,empty:true,list:[]};if(!k.missing)return null;const seen={};return {r,list:k.raw?["Claim text not checked off"]:k.items.filter(i=>!i.ok&&!seen[i.kind+i.code]&&(seen[i.kind+i.code]=1)).map(i=>i.kind+" "+i.code+(i.desc?"  "+i.desc:""))};}
 const procDone=r=>!!((S.procs[r.key]||{}).submitted);
 /* Submit sends one note, the one named, to its UNSIGNED folder in Drive and locks it. The order note and the procedure note are always separate files. */
-async function submitNotes(rows,sure){const ready=[];let skipped=0;rows.forEach(r=>{const x=S.notes[r.key];if(!x||x.submitted)return;if(!String(x.ci||"").replace(/\[PATIENT\]/g,"").trim()||!String(x.tr||"").trim()||!String(x.im||"").trim()){skipped++;return;}ready.push(r);});
+async function submitNotes(rows,sure){const stale=rows.filter(needsRegen);if(stale.length){regenPrompt(stale);return;}const ready=[];let skipped=0;rows.forEach(r=>{const x=S.notes[r.key];if(!x||x.submitted)return;if(!String(x.ci||"").replace(/\[PATIENT\]/g,"").trim()||!String(x.tr||"").trim()||!String(x.im||"").trim()){skipped++;return;}ready.push(r);});
   if(!ready.length){toast(rows.length===1?(skipped?"The clinical rationale is not written yet.":"Nothing to submit."):"Nothing to submit"+(skipped?". "+skipped+" have no rationale yet":""));return;}
   const issues=sure?[]:ready.map(r=>claimIssue(r,S.notes[r.key])).filter(Boolean);if(issues.length){claimReminder(ready,issues,()=>submitNotes(rows,true));return;}
   await runSubmit("order",ready,skipped);}
@@ -1567,6 +1571,20 @@ async function runSubmit(kind,rows,skipped){if(S.subRun)return;if(!CAP.mcp){toas
   S.subRun=null;const what=kind==="order"?"order note":"procedure note";
   toast(ok?(ok>1?ok+" "+what+"s submitted to Drive":"Submitted. The "+what+" is in the UNSIGNED folder in Drive")+(rows.length-ok?". "+(rows.length-ok)+" could not be sent":"")+(skipped?". "+skipped+" have no rationale yet":""):"Not submitted. "+fail);render();}
 /* A reminder, not a gate: shows what was billed that the note does not cover, then lets the note go. */
+/* Checklist items ticked or unticked since the note was written. Any number can be changed in one go; the note then has to be regenerated before it can be submitted. */
+function tickSig(o){return Object.keys(o||{}).filter(k=>o[k]).sort().join("|");}
+function usedTicksOf(n){try{return JSON.parse(n.usedTicks||"{}")||{};}catch(e){return {};}}
+function needsRegen(r){const n=S.notes[r.key];return !!n&&!isLocked(n)&&tickSig(n.ticks)!==tickSig(usedTicksOf(n));}
+function regenPrompt(rows){const old=document.getElementById("modal");if(old)old.remove();const close=()=>{ov.remove();document.removeEventListener("keydown",key);},key=e=>{if(e.key==="Escape")close();};
+  const one=rows.length===1,can=!!CAP.sample;
+  const go=h("button",{class:"btn pri",type:"button",disabled:!can,onclick:async()=>{close();for(const r of rows){await genOne(r);}}},one?"Regenerate now":"Regenerate these "+rows.length+" now");
+  const undo=h("button",{class:"btn",type:"button",onclick:()=>{rows.forEach(r=>{const n=S.notes[r.key];n.ticks=usedTicksOf(n);saveNote(r.key);});close();toast(one?"Checklist changes undone":"Checklist changes undone on "+rows.length+" notes");render();}},"Undo checklist changes");
+  const ov=h("div",{class:"modal",id:"modal",role:"dialog","aria-modal":"true","aria-labelledby":"modal-t",onclick:e=>{if(e.target===ov)close();}},h("div",{class:"mbox"},h("h2",{id:"modal-t",text:"Regenerate before submitting"}),
+    one?h("p",{text:"You changed the checked items in the checklist after this note was written. Regenerate the note so it includes them, then submit."})
+      :[h("p",{text:"The checked items changed after these notes were written. Regenerate them before submitting:"}),h("ul",{class:"mlist"},rows.slice(0,12).map(r=>h("li",null,h("b",{text:r.name}),h("span",{text:"  "+r.test+" "+usDate(r.dos)}))),rows.length>12?h("li",{text:"and "+(rows.length-12)+" more"}):null)],
+    h("p",{class:"hint",text:can?"You can keep checking more items first. One regenerate picks up all of them.":"Asking Claude is not available in this view, so the note cannot be regenerated here. You can undo the checklist changes instead."}),
+    h("div",{class:"bar",style:"margin-top:14px"},h("button",{class:"btn",type:"button",onclick:close},"Keep checking"),h("span",{class:"sp"}),undo,go)));
+  document.body.append(ov);document.addEventListener("keydown",key);(can?go:undo).focus();}
 function claimReminder(ready,issues,go){const old=document.getElementById("modal");if(old)old.remove();const close=()=>{ov.remove();document.removeEventListener("keydown",key);},key=e=>{if(e.key==="Escape")close();};
   const one=ready.length===1,i0=issues[0],body=one?[h("p",{text:i0.empty?"The claim codes for this encounter are not entered, so the note could not be checked against the claim.":"These were billed on the claim but are not covered in this note:"}),i0.empty?null:h("ul",{class:"mlist"},i0.list.map(t=>h("li",{text:t})))]
     :[h("p",{text:issues.length+" of the "+ready.length+" notes you are submitting have claim codes that are not covered in the note or not entered:"}),h("ul",{class:"mlist"},issues.slice(0,12).map(x=>h("li",null,h("b",{text:x.r.name}),h("span",{text:"  "+x.r.test+" "+usDate(x.r.dos)+"  ·  "+(x.empty?"claim codes not entered":x.list.length+" not covered")}))),issues.length>12?h("li",{text:"and "+(issues.length-12)+" more"}):null)];
