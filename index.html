@@ -502,6 +502,40 @@ details.more{position:relative}details.more>summary{list-style:none;cursor:point
 .toast{z-index:95}
 .axd-pt{padding:11px 12px 11px 14px;gap:8px}.axd-pt .m{font-size:10.5px;letter-spacing:-.01em;white-space:normal;overflow:visible}
 .bcirc .pmark{margin-left:1px}
+/* patient list header: three round buttons */
+.rhead{display:flex;align-items:center;gap:10px}.rbtn3{margin-left:auto;display:flex;align-items:center;gap:8px}
+.rbtn3 .nplus{position:static;flex:none;margin:0}.rbtn3 .nplus.on{background:var(--gold);color:var(--band)}
+.rflt{position:relative}.rflt>summary{list-style:none;cursor:pointer}.rflt>summary::-webkit-details-marker{display:none}
+.rpop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:176px;display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px -14px rgba(18,24,44,.45)}
+.rpop small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:2px 8px 4px}
+.rpop button{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font-size:13px;text-align:left;padding:7px 8px;border-radius:8px}
+.rpop button:hover{background:var(--bg)}.rpop button::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.rpop button[aria-pressed="true"]{font-weight:600}.rpop button[aria-pressed="true"]::before{background:var(--bronze);border-color:var(--bronze)}
+/* banner: what is left to submit, boxed on the right */
+.axd-sub{margin-left:auto;display:flex;flex-direction:column;gap:7px;padding:9px 16px 10px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.04)}
+.subh{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.subh.ok{color:var(--band-mute)}
+.axd-sub .axd-encs{flex:none;padding-left:0;border-left:0;align-self:auto;display:flex;flex-wrap:wrap;gap:8px 28px}
+.axd-tools{margin-left:0;align-self:center}
+@media (max-width:860px){.axd-sub{order:9;flex-basis:100%;margin-left:0}}
+.rhead h2{white-space:nowrap;font-size:15.5px}
+.refbody details:not(.cref)>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}.refbody details:not(.cref)>summary::-webkit-details-marker{display:none}
+.refbody details:not(.cref)>summary::after{content:"";margin-left:auto;flex:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7}
+.refbody details:not(.cref)[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+/* checklist cards: number, title, chevron */
+.qh{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer}
+.qn{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--band);color:#fff;font-variant-numeric:tabular-nums;margin-top:1px}
+.q.den .qn{background:var(--bad-ink)}
+.qt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.qt b{flex-basis:100%;line-height:1.35}
+.qh .chev{flex:none;margin:2px 0 0;color:var(--muted);display:grid;place-items:center;transition:transform 160ms ease}.qh .chev svg{width:16px;height:16px}.qh .chev.up{transform:rotate(180deg)}
+.q{border-radius:10px}.q.shut .qh{padding:9px 12px}
+.cref>summary{list-style:none;align-items:center}.cref>summary::-webkit-details-marker{display:none}
+.cref>summary::after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform 160ms ease}
+.cref[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){.qh .chev,.cref>summary::after{transition:none}}
+.psort{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:var(--band-mute)}
+.psort button{border:1px solid rgba(255,255,255,.18);background:none;color:var(--band-mute);border-radius:999px;padding:3px 10px;font-size:11.5px;line-height:1.4}
+.psort button:hover{color:#fff}.psort button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--band);font-weight:600}
+.psort button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .fab.regen{background:var(--bronze);border-color:var(--bronze);color:#fff}
 .nbtns .bcirc.need{background:var(--bronze);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--bronze) 28%,transparent)}
 .note.regen{display:flex;align-items:center;gap:10px}.note.regen span{flex:1}.note.regen .btn{flex:none}
@@ -563,8 +597,8 @@ details.more{position:relative}details.more>summary{list-style:none;cursor:point
 "use strict";
 /* ---------- constants ---------- */
 const DRIVE="Google Drive", XLSX_MIME="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-const TESTS={BrainWave:{color:"var(--bw)",full:"BrainWave Neurophysiologic Assessment",panel:["96132","96138","96139","95816","95957","93040","95930","92653","92650"]},
-  VitalWave:{color:"var(--vw)",full:"VitalWave Vascular and Autonomic Assessment",panel:["93923","95924","95923"]},
+const TESTS={BrainWave:{color:"var(--bw)",full:"BrainWave",long:"BrainWave Neurophysiologic Assessment",panel:["96132","96138","96139","95816","95957","93040","95930","92653","92650"]},
+  VitalWave:{color:"var(--vw)",full:"VitalWave",long:"VitalWave Vascular and Autonomic Assessment",panel:["93923","95924","95923"]},
   Ultrasound:{color:"var(--us)",full:"Diagnostic Ultrasound",panel:[]}};
 const CPT_LABEL={"96132":"Physician interpretation and integration of cognitive testing","96138":"Standardized cognitive test administration and scoring, first 30 minutes","96139":"Standardized cognitive test administration and scoring, additional time",
   "95816":"EEG recorded awake and drowsy","95812":"Extended EEG recording","95957":"Digital analysis of the EEG","93040":"Heart rhythm tracing with interpretation","95930":"Visual evoked potentials",
@@ -708,7 +742,7 @@ function providerOf(fac,name){const a=nameTokens(name);if(!a.length)return {};co
 const provName=(fac,r)=>providerOf(fac,r.clinician).name||r.clinician||"";
 function buildPrompt(r,comps,ticks){
   const confirmed=comps.filter(c=>(ticks[c.cpt]||[]).length).map(c=>({component:c.label,reportedByPatient:ticks[c.cpt]}));
-  const data={test:(TESTS[r.test]||{}).full||r.test,ageAtService:ageAt(r.dob,r.dos),components:comps,problemList:scrub(r.problems,r).slice(0,2000),diagnoses:scrub(r.dx,r).slice(0,2000),
+  const data={test:(TESTS[r.test]||{}).long||(TESTS[r.test]||{}).full||r.test,ageAtService:ageAt(r.dob,r.dos),components:comps,problemList:scrub(r.problems,r).slice(0,2000),diagnoses:scrub(r.dx,r).slice(0,2000),
     history:scrub(r.hx,r).slice(0,7000),medications:scrub(r.rx,r).slice(0,1500),screeningFormFindings:parseIcd(r.icdScreen).map(x=>x.desc||x.code),chartDerivedDiagnoses:parseIcd(r.icdOther).map(x=>x.desc||x.code),confirmedWithPatient:confirmed};
   const dn=denialOf(r),dcp=comps.filter(c=>dn.isDenied(c.cpt)).map(c=>c.cpt);if(dcp.length)data.checklistPriority=dcp;
   return [
@@ -732,14 +766,14 @@ function cleanNote(raw,comps){
   return {ci:ci.includes("[PATIENT]")?ci:"[PATIENT] "+ci,tr,im,components};
 }
 const dayOf=iso=>{const d=new Date(iso);return isNaN(d)?"":String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+"/"+d.getFullYear();};
-const stamp=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleString([], {year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit"});};
+const stamp=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString([], {year:"numeric",month:"2-digit",day:"2-digit"});};
 function sigLine(n){return n&&n.sig?"Electronically signed by "+n.sig.name+" on "+stamp(n.sig.at):"Not signed";}
 function orderText(r,n,fac){const sub=t=>subTok(t,r),icd=noteIcd(r,n),prov=providerOf(fac,r.clinician);
   const L=["ORDER NOTE: "+((TESTS[r.test]||{}).full||r.test),"Patient: "+r.name+"   DOB: "+usDate(r.dob)+"   MRN: "+r.mrn,"Ordering provider: "+(prov.name||r.clinician||"Not listed")+(prov.npi?"   NPI: "+prov.npi:"")+(prov.license?"   License: "+prov.license:""),
     "","CLINICAL RATIONALE","Clinical indication","  "+sub(n.ci),"Testing ordered and rationale","  "+sub(n.tr),"Impact on management","  "+sub(n.im),""];
   L.push("DIAGNOSES (ICD-10)");icd.forEach(x=>L.push("  "+x.code+"  "+x.desc));if(!icd.length)L.push("  None listed");
 
-  L.push("",sigLine(n));if(noteDateLine("order",r))L.push("",noteDateLine("order",r));return L.join("\n");}
+  if(noteDateLine("order",r))L.push("",noteDateLine("order",r));return L.join("\n");}
 function headText(fac){return [(fac.name||"").toUpperCase(),[fac.address1,fac.address2].filter(Boolean).join(", "),[fac.phone&&"Phone "+fac.phone,fac.fax&&"Fax "+fac.fax].filter(Boolean).join("  ")].filter(Boolean).join("\n")+"\n\n";}
 function procOf(r){const t=PROC[r.test];if(!t)return null;const e=S.procs[r.key]||{},sub=x=>subTok(x,r),pick=(k,d)=>e[k]!=null?sub(e[k]):d;
   return {cc:pick("cc",t.cc),s:pick("s",t.s),o:pick("o",t.o),ap:pick("ap",t.ap.join("\n\n")),edited:e.at||""};}
@@ -935,7 +969,7 @@ function openFac(id,list){S.addPt=null;if(!S.open.includes(id))S.open.push(id);S
   let key=null;if(!list){key=S.rows.some(r=>r.key===S.last[id])?S.last[id]:null;if(!key){const p=patientsOf(id)[0];key=p?p.rows[0].key:null;if(key)S.tab="order";}}
   S.rowKey=key;if(key)S.last[id]=key;render();window.scrollTo(0,0);}
 function sourceBar(){const up=h("input",{type:"file",accept:".xlsx,.xls",style:"display:none",onchange:e=>loadFile(e.target.files[0])});
-  return h("div",{class:"bar"},h("span",{class:"hint",text:S.loading?"Loading the claims workbook from Google Drive…":S.loadedAt?S.rows.length+" encounters · "+S.source+" · loaded "+S.loadedAt.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Not loaded yet"}),h("span",{class:"sp"}),
+  return h("div",{class:"bar"},h("span",{class:"hint",text:S.loading?"Loading the claims workbook from Google Drive…":S.loadedAt?S.rows.length+" encounters · "+S.source+" · loaded":"Not loaded yet"}),h("span",{class:"sp"}),
     h("button",{class:"btn pri sm",type:"button",disabled:S.syncing||S.loading||!S.src,onclick:()=>sync(null)},S.syncing?"Syncing…":"Sync"),up,h("button",{class:"btn sm",type:"button",onclick:()=>up.click()},"Load a downloaded copy"),
     S.src&&S.src.fileId?h("a",{class:"btn sm",href:"https://drive.google.com/file/d/"+encodeURIComponent(S.src.fileId)+"/view",target:"_blank",rel:"noopener"},"Open in Drive"):null);}
 function homeView(){const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";if(S.me)nameOf(S.me);const first=String(S.names[S.me]||"").trim().split(/\s+/)[0];
@@ -951,7 +985,6 @@ function homeView(){const hr=new Date().getHours(),greet=hr<12?"Good morning":hr
   if(S.loadErr)body.push(h("div",{class:"note bad"},h("div",{text:driveMsg(S.loadErr)}),S.loadErr.code==="no_file_data"?h("div",{class:"hint",style:"margin-top:4px",text:"What came back: "+String(S.loadErr.message||"").slice(0,300)}):null));
   if(!S.src||S.loadErr||(!S.loading&&!S.rows.length))body.push(h("div",{class:"card"},sourceBar()));
   body.push(S.loading&&!S.rows.length?h("div",{class:"card hint",text:S.loadTry===2?"Google Drive did not answer. Trying once more…":"Loading your facilities from Google Drive…"}):h("div",{class:"htiles"},tiles));
-  if(S.rows.length)body.push(h("div",{class:"ovrow"},h("span",{class:"hint",text:"Facility overview: claim status list, batch generate, bulk submit and downloads"}),facList().map(id=>h("button",{class:"chip",type:"button",onclick:()=>openFac(id,true)},facOf(id).short+" overview"))));
   if(S.newFac&&S.editFac)body.push(facilityEditor("__new"));
   return [h("div",{class:"wrap home"},body)];
 }
@@ -1073,12 +1106,12 @@ function letterhead(fac,r,title,sub){const prov=providerOf(fac,r.clinician);
 /* The date printed at the foot of each note. Order note: typed in by hand. Procedure note: the date of service unless changed. */
 const noteDateOf=(kind,r)=>kind==="order"?((S.notes[r.key]||{}).noteDate||""):((S.procs[r.key]||{}).noteDate||r.dos||"");
 const noteDateLabel=kind=>kind==="order"?"Date of order":"Date of note";
-const noteDateLine=(kind,r)=>{const v=noteDateOf(kind,r);return v?noteDateLabel(kind)+": "+usDate(v):"";};
+const noteDateLine=(kind,r)=>{if(kind==="order")return "";const v=noteDateOf(kind,r);return v?noteDateLabel(kind)+": "+usDate(v):"";};
 function setNoteDate(kind,r,v){v=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";if(kind==="order"){const n=S.notes[r.key];if(!n||isLocked(n))return;if(v)n.noteDate=v;else delete n.noteDate;saveNote(r.key);}
   else{if(procDone(r))return;const e=S.procs[r.key]||{v:1,fac:r.fac,test:r.test};if(v&&v!==r.dos)e.noteDate=v;else delete e.noteDate;S.procs[r.key]=e;saveProc(r.key);}render();}
-function dateFoot(kind,r,live){const v=noteDateOf(kind,r),locked=!live||(kind==="order"?isLocked(S.notes[r.key]):procDone(r)),id="nd-"+kind;
+function dateFoot(kind,r,live){if(kind==="order")return null;const v=noteDateOf(kind,r),locked=!live||(kind==="order"?isLocked(S.notes[r.key]):procDone(r)),id="nd-"+kind;
   return h("div",{class:"ndate"},h("label",{for:locked?null:id,text:noteDateLabel(kind)}),locked?h("b",{text:v?usDate(v):"Not entered"}):h("input",{class:"inp",id,type:"date",value:v,onchange:e=>setNoteDate(kind,r,e.target.value)}),
-    locked?null:h("span",{class:"hint",text:kind==="order"?(v?"Prints at the bottom of the order note.":"Enter the date. It prints at the bottom of the order note."):(S.procs[r.key]||{}).noteDate?"Changed from the date of service.":"Set to the date of service. Change it if needed."}));}
+    null);}
 function sigNode(n){if(n&&n.sig){nameOf(n.sig.by);const acct=S.names[n.sig.by];
     return h("div",{class:"sigbox signed"},h("b",{text:"Electronically signed by "+n.sig.name}),h("div",{text:stamp(n.sig.at)+(acct?" · entered from the Claude account of "+acct:"")}));}
   return h("div",{class:"sigbox"},h("b",{text:"Not signed"}),h("div",{class:"hint",text:n&&n.submitted?"Submitted "+stamp(n.submitted.at)+". Waiting for the ordering clinician's signature.":"This order note is a draft. Submit it when it is ready for the ordering clinician's signature."}));}
@@ -1087,7 +1120,7 @@ function multiOn(kind,r){return !!(S.multi&&S.multi.kind===kind&&S.multi.key===r
 function editBtn(kind,r,vals){const on=multiOn(kind,r);return h("button",{class:"nedit",type:"button","aria-label":"Edit note",title:"Edit note","aria-pressed":String(on),onclick:()=>{if(on)return;S.edit=null;S.multi={kind,key:r.key,vals:Object.assign({},vals)};render();const el=document.querySelector(".medt");if(el)el.focus();}},icon("M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"));}
 function dlBtn(kind,r){if(!CAP.dl)return null;const d=h("details",{class:"dlm"},h("summary",{class:"ndl","aria-label":"Download",title:"Download"},icon("M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3")),
     h("div",{class:"morep",role:"menu"},h("small",{text:"Download as"}),Object.keys(FMT).map(f=>h("button",{class:"btn sm",type:"button",role:"menuitem",onclick:()=>{d.open=false;downloadOne(kind,f,r);}},FMT[f]))));return d;}
-document.addEventListener("click",e=>{document.querySelectorAll("details.dlm[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});});
+document.addEventListener("click",e=>{document.querySelectorAll("details.dlm[open],details.rflt[open]").forEach(d=>{if(!d.contains(e.target))d.open=false;});});
 function multiSec(kind,r,k,label,text,o){o=o||{};const on=multiOn(kind,r),head=h(o.tag||"div",{class:"sech"},label);
   if(on)return [head,h("textarea",{class:"edt medt",id:"edt-"+k,"aria-label":o.aria||label,rows:o.rows||6,value:S.multi.vals[k],oninput:e=>{S.multi.vals[k]=e.target.value;}})];
   if(o.view)return [head,o.view()].flat(Infinity).filter(Boolean);
@@ -1108,12 +1141,12 @@ function orderBody(r,n,live){const sub=t=>subTok(t,r),icd=noteIcd(r,n),out=[],lo
   out.push(...edSec("o:icd","Diagnoses (ICD-10)",icd.map(x=>x.code+" - "+x.desc).join("\n"),v=>{n.icd=v;touch(r,n);},{locked,tag:"h3",rows:Math.max(5,icd.length+1),
     extra:()=>h("p",{class:"hint",style:"margin:4px 0 0",text:"One diagnosis per line, code first: R42 - Dizziness. This changes the list on this note only, not the claims workbook."}),
     view:()=>icd.length?h("ul",{class:"icd"},icd.map(x=>h("li",null,h("code",{text:x.code}),h("span",{text:x.desc})))):h("p",{text:"No ICD-10 codes are listed for this encounter."})}));
-  out.push(sigNode(n),dateFoot("order",r,live));return out;}
+  return out;}
 function orderTab(fac,r){
   const n=S.notes[r.key],g=S.gen[r.key]||{};
-  const paper=h("div",{class:"paper"+(n&&!isLocked(n)?" hasedit":"")+(n&&CAP.dl?" hasdl":"")},nbtns(genCirc(r),n?dlBtn("order",r):null,n&&!isLocked(n)?editBtn("o",r,{ci:subTok(n.ci,r),tr:subTok(n.tr,r),im:subTok(n.im,r)}):null),letterhead(fac,r,"ORDER NOTE",docStatus(n)));paper.style.setProperty("--nb",paper.querySelectorAll(".nbtns>*").length);
+  const paper=h("div",{class:"paper"+(n&&!isLocked(n)?" hasedit":"")+(n&&CAP.dl?" hasdl":"")},nbtns(genCirc(r),n?dlBtn("order",r):null,n&&!isLocked(n)?editBtn("o",r,{ci:subTok(n.ci,r),tr:subTok(n.tr,r),im:subTok(n.im,r)}):null),letterhead(fac,r,"ORDER NOTE",""));paper.style.setProperty("--nb",paper.querySelectorAll(".nbtns>*").length);
   if(!n)paper.append(h("p",{style:"margin-top:18px",text:g.busy?"Writing the note from the chart. This can take up to a minute.":"No order note has been generated for this encounter yet."}),h("div",{class:"bar"},genBtn(r),g.busy?null:h("button",{class:"btn",type:"button",onclick:()=>{blankNote(r);render();}},"Write it by hand")));
-  else paper.append(...orderBody(r,n,true),h("div",{class:"foot",text:(n.manual?"Written by hand, started "+dayOf(n.at):"Generated "+dayOf(n.at)+(r.manual?" from chart data entered on this page":" from chart data in "+(r.book||"the claims workbook")+" ("+r.tab+" tab, row "+r.sheetRow+")"))+(n.edited?". Edited by hand "+stamp(n.edited):"")+"."}));
+  else paper.append(...orderBody(r,n,true).filter(Boolean));
   return h("div",{class:"two"},h("div",{class:"pcol"},noteActs("order",r),g.err&&!g.busy?h("p",{class:"note bad",style:"margin:0 0 10px",text:g.err}):null,paper),h("div",{class:"side",id:"side"},sideNodes(fac,r)));
 }
 /* ---------- denials: which CPTs the payer did not pay, and why, from the billing sheet and (when read) the EOB itself ---------- */
@@ -1179,7 +1212,7 @@ async function readEob(r){if(S.eobSt[r.key]&&S.eobSt[r.key].busy)return;S.eobSt[
 async function denialChecklist(r){if(S.denSt[r.key]&&S.denSt[r.key].busy)return;if(!S.notes[r.key])blankNote(r);const n=S.notes[r.key];if(isLocked(n))return;const d=denialOf(r),targets=n.components.filter(c=>d.isDenied(c.cpt));if(!targets.length)return;
   S.denSt[r.key]={busy:true};render();
   try{if(!CAP.sample)throw {code:"capability_disabled"};
-    const data={test:(TESTS[r.test]||{}).full||r.test,ageAtService:ageAt(r.dob,r.dos),payer:String(r.insurance||"").split("\n")[0].slice(0,80),deniedComponents:targets.map(c=>({cpt:c.cpt,component:c.label,documentedBasis:c.basis||"",alreadyListed:c.specifics,payerReasons:uniq(d.lineOf(c.cpt).flatMap(l=>l.codes.map(x=>x.code+" "+d.meaning(x.code))).concat(d.reasons.filter(x=>!x.notDenial).map(x=>(x.code+" "+x.text).trim())))})),
+    const data={test:(TESTS[r.test]||{}).long||(TESTS[r.test]||{}).full||r.test,ageAtService:ageAt(r.dob,r.dos),payer:String(r.insurance||"").split("\n")[0].slice(0,80),deniedComponents:targets.map(c=>({cpt:c.cpt,component:c.label,documentedBasis:c.basis||"",alreadyListed:c.specifics,payerReasons:uniq(d.lineOf(c.cpt).flatMap(l=>l.codes.map(x=>x.code+" "+d.meaning(x.code))).concat(d.reasons.filter(x=>!x.notDenial).map(x=>(x.code+" "+x.text).trim())))})),
       problemList:scrub(r.problems,r).slice(0,2000),diagnoses:scrub(r.dx,r).slice(0,2000),history:scrub(r.hx,r).slice(0,6000),medications:scrub(r.rx,r).slice(0,1500),screeningFormFindings:parseIcd(r.icdScreen).map(x=>x.desc||x.code)};
     const raw=await CAP.sample.json(["A payer denied the components in DATA.deniedComponents of an ancillary diagnostic study. For each one, list the qualifying features a payer's coverage policy typically looks for to support that component, so a reviewer can go through the chart and the patient and see whether this patient qualifies.",
       "Give 6 to 8 items per component, most decisive first. Each item is a short, neutral, patient-reportable or chart-verifiable feature (a symptom pattern, duration, functional effect, prior work-up, relevant diagnosis or medication effect), phrased as a description, not a question, with no codes. Where a payerReason can be answered by a clinical fact, include the items that would answer it. Leave out anything already in documentedBasis, alreadyListed or the chart data. These are things to check, not statements about the patient: do not claim the patient has them.",
@@ -1228,11 +1261,11 @@ function checklistNodes(r){const n=S.notes[r.key],dc=denialCard(r),d=denialOf(r)
   out.push(h("div",{class:"ckbar"},h("span",{class:"hint",text:n.components.length+" components · "+(n.components.length-none)+" with a documented basis"+(none?" · "+none+" without":"")}),h("span",{class:"sp"}),h("button",{class:"axd-link2",type:"button",onclick:()=>{S.ckAll=!S.ckAll;S.ck={};S.edit=null;render();}},S.ckAll?"Collapse all":"Expand all")));
   if(needsRegen(r))out.push(h("div",{class:"note warn regen",style:"margin:0 0 8px"},h("span",{text:"Checked items have changed since this note was written. Check as many as you need, then regenerate. The note cannot be submitted until you do."}),
     h("button",{class:"btn sm",type:"button",disabled:!CAP.sample||!!(S.gen[r.key]||{}).busy,onclick:()=>genOne(r)},(S.gen[r.key]||{}).busy?"Writing\u2026":"Regenerate")));
-  n.components.slice().sort((a,b)=>d.isDenied(b.cpt)-d.isDenied(a.cpt)).forEach(c=>{const ticks=(n.ticks||{})[c.cpt]||[],den=d.isDenied(c.cpt),items=locked&&!den?ticks:c.specifics.concat(ticks.filter(x=>!c.specifics.includes(x)));
+  n.components.slice().sort((a,b)=>d.isDenied(b.cpt)-d.isDenied(a.cpt)).forEach((c,ci)=>{const ticks=(n.ticks||{})[c.cpt]||[],den=d.isDenied(c.cpt),items=locked&&!den?ticks:c.specifics.concat(ticks.filter(x=>!c.specifics.includes(x)));
     const open=isOpen(c.cpt,den);
-    out.push(h("div",{class:"q"+(den?" den":"")+(open?"":" shut")},h("div",{class:"qh",role:"button",tabindex:"0","aria-expanded":String(open),onclick:()=>flip(c.cpt,den),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(c.cpt,den);}}},h("span",{class:"cpt",text:c.cpt}),h("b",{style:"font-weight:600",text:c.label}),h("span",{class:"sp"}),den?h("span",{class:"pill bad",text:"Denied"}):d.flagged&&d.paid.includes(c.cpt)?h("span",{class:"pill ok",text:"Paid"}):null,
+    out.push(h("div",{class:"q"+(den?" den":"")+(open?"":" shut")},h("div",{class:"qh",role:"button",tabindex:"0","aria-expanded":String(open),onclick:()=>flip(c.cpt,den),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(c.cpt,den);}}},h("span",{class:"qn",text:String(ci+1)}),h("div",{class:"qt"},h("b",{style:"font-weight:600",text:c.label}),h("span",{class:"cpt",text:c.cpt}),den?h("span",{class:"pill bad",text:"Denied"}):d.flagged&&d.paid.includes(c.cpt)?h("span",{class:"pill ok",text:"Paid"}):null,
         !open&&ticks.length?h("span",{class:"hint",text:ticks.length+" checked"}):null,
-        c.basisType==="symptom"||c.basisType==="risk"?null:h("span",{class:"pill warn",text:"No documented basis"}),h("span",{class:"chev","aria-hidden":"true",text:open?"\u25B4":"\u25BE"})),
+        c.basisType==="symptom"||c.basisType==="risk"?null:h("span",{class:"pill warn",text:"No documented basis"})),h("span",{class:"chev"+(open?" up":""),"aria-hidden":"true"},icon("M6 9l6 6 6-6"))),
       !open?null:h("div",{class:"qb"},den?why(c):null,edSec("o:b:"+c.cpt,"Basis",sub(c.basis),(v,e)=>{c.basis=toTok(v,r);c.basisType=v?(e.bt==="risk"?"risk":"symptom"):"none";touch(r,n);},{locked,rows:3,bt:c.basisType==="risk"?"risk":"symptom",empty:"Nothing in the chart links to this component yet.",
           extra:()=>h("select",{class:"edsel","aria-label":"Basis type",onchange:e=>{S.edit.bt=e.target.value;}},h("option",{value:"symptom",selected:S.edit.bt!=="risk"?"":null,text:"Symptom-based"}),h("option",{value:"risk",selected:S.edit.bt==="risk"?"":null,text:"Risk-based"}))}),
         items.map(sp=>h("label",null,h("input",{type:"checkbox",checked:ticks.includes(sp),disabled:locked,onchange:e=>{n.ticks=n.ticks||{};const cur=n.ticks[c.cpt]||[];
@@ -1325,7 +1358,7 @@ function driveView(state){const v=S.dv,f=S.df,all=driveNotes(state),q=f.q.trim()
   const facs=Object.keys(NOTE_DEST),label=(f.fac==="all"?"All facilities":facOf(f.fac).short)+" "+(f.test==="all"?"":f.test+" ")+(state==="signed"?"signed notes":"unsigned notes"),body=[];
   if(v.err)body.push(h("div",{class:"note bad",text:v.err}));
   body.push(h("div",{class:"card"},h("div",{class:"bar"},h("button",{class:"btn pri sm",type:"button",disabled:v.busy||!CAP.mcp,onclick:()=>loadDrive()},v.busy?"Checking Drive…":"Refresh from Drive"),
-      h("span",{class:"hint",text:v.busy?"Reading the PATIENT NOTES folders…":v.at?"Checked "+v.at.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Not checked yet"}),h("span",{class:"sp"}),h("span",{class:"hint",text:rows.length.toLocaleString()+" of "+all.length.toLocaleString()})),
+      h("span",{class:"hint",text:v.busy?"Reading the PATIENT NOTES folders…":v.at?"Checked":"Not checked yet"}),h("span",{class:"sp"}),h("span",{class:"hint",text:rows.length.toLocaleString()+" of "+all.length.toLocaleString()})),
     h("div",{class:"bar",style:"margin-top:10px"},sel("fac",[["all","All facilities"]].concat(facs.map(id=>[id,facOf(id).short||id.toUpperCase()])),"Facility"),sel("test",[["all","All tests"],["BrainWave","BrainWave"],["VitalWave","VitalWave"],["Ultrasound","Ultrasound"]],"Test"),
       sel("kind",[["all","Order and procedure notes"],["order","Order notes"],["proc","Procedure notes"]],"Note type"),h("input",{class:"inp",id:"lq",type:"search",style:"max-width:240px",placeholder:"Search patient or clinician","aria-label":"Search",value:f.q,oninput:e=>{f.q=e.target.value;render();}}),h("span",{class:"sp"}),
       z.busy?[h("span",{class:"hint",id:"zipmsg",text:"Preparing…"}),h("button",{class:"btn sm",type:"button",onclick:()=>{z.stop=true;}},"Stop")]:h("button",{class:"btn sm",type:"button",disabled:!rows.length||!CAP.dl||!CAP.mcp,onclick:()=>zipDrive(rows,label)},"Download "+rows.length.toLocaleString()+" as zip")),
@@ -1357,9 +1390,8 @@ function procTab(fac,r){const t=procOf(r),n=S.notes[r.key];
   paper.append(...multiSec("p",r,"cc",pon?"Chief Complaint":"Chief Complaint: "+t.cc,t.cc,{tag:"h4",rows:2,view:()=>null}),...multiSec("p",r,"s","Subjective",t.s,{tag:"h4",rows:4}),...multiSec("p",r,"o","Objective",t.o,{tag:"h4",rows:3}),...multiSec("p",r,"ap","Assessment & Plan",t.ap,{tag:"h4",rows:16}));
   if(pon)paper.append(multiBar(v=>{const std=PROC[r.test],def={cc:std.cc,s:std.s,o:std.o,ap:std.ap.join("\n\n")};["cc","s","o","ap"].forEach(k=>{const x=String(v[k]||"").trim();if(x!==def[k]||(S.procs[r.key]||{})[k]!=null)set(k)(x===def[k]?"":x);});}));
   if(cptFromClaim(r))paper.append(h("h4",{text:"Study components on the claim"}),h("ul",{class:"icd"},cptForRow(r).map(c=>h("li",null,h("code",{text:c.cpt}),h("span",{text:c.label})))));
-  paper.append(h("div",{class:"sig"},h("div",{text:"Performed by (Ancillary Care Specialist)"}),h("div",{text:"Date"})),dateFoot("proc",r,true));
-  if(t.edited)paper.append(h("div",{class:"foot",text:"Standard wording edited by hand "+stamp(t.edited)+"."}));
-  {const icd=noteIcd(r,n);paper.insertBefore(h("div",null,h("h4",{text:"Diagnoses (ICD-10)"}),icd.length?h("ul",{class:"icd"},icd.map(x=>h("li",null,h("code",{text:x.code}),h("span",{text:x.desc})))):h("p",{text:"No ICD-10 codes are listed for this encounter."})),paper.querySelector(".sig"));}
+  paper.append(dateFoot("proc",r,true));
+  {const icd=noteIcd(r,n);paper.insertBefore(h("div",null,h("h4",{text:"Diagnoses (ICD-10)"}),icd.length?h("ul",{class:"icd"},icd.map(x=>h("li",null,h("code",{text:x.code}),h("span",{text:x.desc})))):h("p",{text:"No ICD-10 codes are listed for this encounter."})),paper.querySelector(".ndate"));}
   const att=h("details",{class:"attach",open:!!S.attOpen,ontoggle:e=>{S.attOpen=e.target.open;}},h("summary",null,h("b",{text:"Attached order note"}),h("span",{class:"pill"+(n?n.sig?" ok":n.submitted?" info":" warn":""),text:docStatus(n)}),h("span",{class:"sp"}),h("span",{class:"hint vw"})));
   if(n)att.append(h("div",{class:"attbody"},orderBody(r,n,false)));
   else att.append(h("div",{class:"attbody"},h("p",{style:"margin-top:10px",text:(S.gen[r.key]||{}).busy?"Writing the order note from the chart. This can take up to a minute.":"No order note has been generated for this encounter yet. Generate it here and it will be attached."}),h("div",{class:"bar"},genBtn(r)),
@@ -1367,7 +1399,7 @@ function procTab(fac,r){const t=procOf(r),n=S.notes[r.key];
   paper.append(att);
   return h("div",{class:"two"},h("div",{class:"pcol"},noteActs("proc",r),paper),h("div",{class:"side",id:"side2"},refPanel(r),h("div",{class:"card"},h("h4",{text:"Procedure note"}),h("div",{class:"bar"},h("button",{class:"btn",type:"button",onclick:()=>copy(procText(r,n,fac),"Procedure note copied")},"Copy text"),
       t.edited?h("button",{class:"btn",type:"button",onclick:()=>{delete S.procs[r.key];S.edit=null;saveProc(r.key);toast("Standard wording restored");render();}},"Restore standard wording"):null),dlRow("proc",r),
-    h("p",{class:"hint",style:"margin:8px 0 0",text:(t.edited?"This procedure note has hand edits for this encounter only. ":"Standard wording. Use Edit beside any section to change it for this encounter. ")+(n?n.sig?"The signed order note is attached.":n.submitted?"The submitted order note is attached. It is not signed yet.":"The attached order note is still a draft.":"The order note has not been generated yet.")}))));
+    h("p",{class:"hint",style:"margin:8px 0 0",text:(t.edited?"This procedure note has hand edits for this encounter only. ":"Standard wording. Use Edit beside any section to change it for this encounter. ")+(n?n.submitted?"The submitted order note is attached.":"The attached order note is still a draft.":"The order note has not been generated yet.")}))));
 }
 function mdNodes(text){const out=[];let ul=null;const inline=s=>s.split(/\*\*(.+?)\*\*/g).map((p,i)=>i%2?h("strong",{text:p}):p);
   String(text).split("\n").forEach(line=>{const t=line.trim();if(!t){ul=null;return;}let m;
@@ -1461,7 +1493,12 @@ const todayIso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMo
 function patientsOf(fac){const m={},out=[];S.rows.forEach(r=>{if(r.fac!==fac)return;const id=pidOf(r);let p=m[id];if(!p){p=m[id]={pid:id,name:r.name,dob:r.dob,mrn:r.mrn,insurance:r.insurance,rows:[]};out.push(p);}
     p.rows.push(r);if(!p.dob&&r.dob)p.dob=r.dob;if(!p.insurance&&r.insurance)p.insurance=r.insurance;});
   out.forEach(p=>p.rows.sort((x,y)=>String(y.dos).localeCompare(String(x.dos))));
-  return out.sort((x,y)=>String(x.name).localeCompare(String(y.name)));}
+  /* The list order the user picked: by name, or by the most recent date of service first (no date last). Previous / Next follow the same order. */
+  out.forEach(p=>{p.last=p.rows.reduce((a,x)=>x.dos&&x.dos>a?x.dos:a,"");});const byName=(x,y)=>String(x.name).localeCompare(String(y.name));
+  return S.psort==="dos"?out.sort((x,y)=>(y.last||"").localeCompare(x.last||"")||byName(x,y)):out.sort(byName);}
+function setPsort(v){S.psort=v;try{localStorage.setItem("axd-psort",v);}catch(e){}render();const el=document.querySelector(".axd-pt[aria-pressed=true]");if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}
+try{if(localStorage.getItem("axd-psort")==="dos")S.psort="dos";}catch(e){}
+function psortNode(){const cur=S.psort==="dos"?"dos":"name";return h("div",{class:"psort",role:"group","aria-label":"Sort patients by"},h("span",{text:"Sort"}),[["name","Name"],["dos","Date of service"]].map(o=>h("button",{type:"button","aria-pressed":String(cur===o[0]),onclick:()=>setPsort(o[0])},o[1])));}
 function noteState(r){const n=S.notes[r.key];return n?(n.sig?"Signed":n.submitted?"Submitted":"Draft"):"No order note";}
 function choosePatient(p){const cur=curRow();const same=cur&&p.rows.find(x=>x.test===cur.test);openRow((same||p.rows[0]).key,true);}
 function subItems(x){const n=S.notes[x.key],out=[{kind:"order",label:"Order note",state:!n?"none":n.submitted?"done":"draft"}];if(PROC[x.test])out.push({kind:"proc",label:"Procedure note",state:procDone(x)?"done":"draft"});return out;}
@@ -1472,8 +1509,8 @@ function rosterNodes(fac,pts,curPid){const q=S.pq.trim().toLowerCase();
   if(!list.length)return [h("p",{class:"axd-empty",text:q?"No patients match your search.":"No patients for this facility."})];
   return list.map(p=>{const a=ageAt(p.dob,todayIso()),tests=[...new Set(p.rows.map(x=>x.test))];
       return h("button",{class:"axd-pt",type:"button","aria-pressed":String(p.pid===curPid),onclick:()=>choosePatient(p)},
-        h("span",{class:"tx"},h("span",{class:"n",text:p.name}),h("span",{class:"m",text:[p.dob?"DOB "+usDate(p.dob)+(a!=null?" ("+a+")":""):"DOB not listed",p.mrn?"MRN "+p.mrn:""].filter(Boolean).join(" · ")||"No MRN or DOB listed"})),
-        (k=>k?h("span",{class:"rb",title:k+(k>1?" notes":" note")+" still to submit",text:String(k)}):h("span",{class:"rb ok",title:"Every note for this patient is submitted",text:"\u2713"}))(toSubmit(p.rows)),
+        h("span",{class:"tx"},h("span",{class:"n",text:p.name}),h("span",{class:"m",text:[p.dob?"DOB "+usDate(p.dob)+(a!=null?" ("+a+")":""):"DOB not in the sheet",p.mrn?"MRN "+p.mrn:""].filter(Boolean).join(" · ")}),
+          S.psort==="dos"?h("span",{class:"m",text:p.last?"Last DOS "+usDate(p.last):"No date of service"}):null),
         h("span",{class:"dots",title:tests.join(", ")},tests.map(t=>h("span",{class:"dot",style:"background:"+((TESTS[t]||{}).color||"#8E99B8")}))));});}
 function renderRoster(){const el=document.getElementById("rlist"),r=curRow();if(el&&r)el.replaceChildren(...rosterNodes(facOf(r.fac),patientsOf(r.fac),pidOf(r)));}
 /* The round button in the patient banner: write the order note, write it again, or stop while it is being written. Nothing once the note is submitted. */
@@ -1495,18 +1532,23 @@ function patientView(){const r=curRow(),fac=facOf(r.fac),pts=patientsOf(r.fac),p
   const tests=[...new Set(me.rows.map(x=>x.test))];
   return [h("div",{class:"axd"},
     h("aside",{class:"axd-roster","aria-label":"Patients"},
-      h("div",{class:"axd-roster-h"},h("div",{class:"rhead"},h("h2",null,"Patients ",h("span",{text:"("+pts.length.toLocaleString()+")"})),h("button",{class:"nplus",type:"button","aria-label":"Add patient",title:"Add patient",onclick:()=>addPatient(r.fac)},icon("M12 5v14M5 12h14"))),
-        h("label",{class:"axd-search"},h("input",{id:"pq",type:"search",placeholder:"Search by name, MRN or DOB","aria-label":"Search patients",value:S.pq,oninput:e=>{S.pq=e.target.value;renderRoster();}}))),
+      h("div",{class:"axd-roster-h"},h("div",{class:"rhead"},h("h2",null,"Patients ",h("span",{text:"("+pts.length.toLocaleString()+")"})),
+          h("div",{class:"rbtn3"},
+            h("button",{class:"nplus"+(S.psOpen||S.pq?" on":""),type:"button","aria-label":"Search patients",title:"Search","aria-expanded":String(!!(S.psOpen||S.pq)),onclick:()=>{const open=!(S.psOpen||S.pq);S.psOpen=open;if(!open)S.pq="";render();const e=document.getElementById("pq");if(e)e.focus();}},icon("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3")),
+            h("details",{class:"rflt"},h("summary",{class:"nplus"+(S.psort==="dos"?" on":""),"aria-label":"Filter and sort",title:"Filter and sort"},icon("M3 5h18l-7 8.5V19l-4-2v-3.5z")),
+              h("div",{class:"rpop"},h("small",{text:"Sort by"}),[["name","Name"],["dos","Date of service"]].map(o=>h("button",{type:"button","aria-pressed":String((S.psort==="dos"?"dos":"name")===o[0]),onclick:()=>setPsort(o[0])},o[1])))),
+            h("button",{class:"nplus",type:"button","aria-label":"Add patient",title:"Add patient",onclick:()=>addPatient(r.fac)},icon("M12 5v14M5 12h14")))),
+        S.psOpen||S.pq?h("label",{class:"axd-search"},h("input",{id:"pq",type:"search",placeholder:"Search by name, MRN or DOB","aria-label":"Search patients",value:S.pq,oninput:e=>{S.pq=e.target.value;renderRoster();}})):null),
       h("div",{class:"axd-list",id:"rlist"},rosterNodes(fac,pts,pid))),
     h("section",{class:"axd-stage","aria-label":"Document"},
       h("header",{class:"axd-bar"},
         h("button",{class:"btn sm narrow",type:"button",onclick:back},"← "+fac.short),
         h("div",{class:"tt"},h("div",{class:"t",text:me.name}),
           h("div",{class:"mm"},[(age!=null?age+" yo":""),"DOB "+(usDate(me.dob)||"not listed"),"MRN "+(me.mrn||"not listed"),me.insurance?String(me.insurance).split("\n")[0]:""].filter(Boolean).join("  ·  "),insCard(r)?["  ·  ",insCard(r)]:null)),
-        h("div",{class:"axd-encs","aria-label":"Notes to submit for this patient"},me.rows.map(x=>h("div",{class:"enc","aria-current":String(x.key===r.key)},
+        h("div",{class:"axd-sub"},(k=>h("div",{class:"subh"+(k?"":" ok"),text:k?k+(k>1?" notes":" note")+" to submit":"All notes submitted"}))(toSubmit(me.rows)),h("div",{class:"axd-encs","aria-label":"Notes to submit for this patient"},me.rows.map(x=>h("div",{class:"enc","aria-current":String(x.key===r.key)},
           h("button",{class:"axd-occ",type:"button","aria-current":String(x.key===r.key),title:"Open this encounter",onclick:()=>openRow(x.key,true)},h("span",{class:"dot",style:"background:"+((TESTS[x.test]||{}).color||"var(--muted)")}),h("span",{text:x.test+" "+(usDate(x.dos)||"No date")})),
           subItems(x).map(it=>h("button",{class:"schip "+it.state,type:"button","aria-pressed":String(x.key===r.key&&S.tab===it.kind),"aria-label":it.label+": "+SUB_TEXT[it.state],title:it.label+": "+SUB_TEXT[it.state],onclick:()=>{S.tab=it.kind;openRow(x.key,true);}},
-            h("i",{"aria-hidden":"true",text:it.state==="done"?"\u2713":""}),h("span",{text:it.label})))))),
+            h("i",{"aria-hidden":"true",text:it.state==="done"?"\u2713":""}),h("span",{text:it.label}))))))),
         h("div",{class:"axd-tools"},
           h("span",{class:"axd-step"},h("button",{class:"bcirc",type:"button","aria-label":"Previous patient",title:i>0?"Previous patient: "+pts[i-1].name:"",disabled:i<=0,onclick:()=>choosePatient(pts[i-1])},icon("M15 6l-6 6 6 6")),
             h("small",{text:(i+1)+" of "+pts.length}),
@@ -1527,7 +1569,7 @@ function render(){const app=document.getElementById("app");if(!S.ready)return;ca
     ctx.classList.toggle("link",patient);ctx.title=patient?"Back to the "+facOf(S.tabFac).short+" list":"";ctx.tabIndex=patient?0:-1;if(patient)ctx.setAttribute("role","button");else ctx.removeAttribute("role");
     ctx.onclick=patient?()=>{S.rowKey=null;S.edit=null;render();}:null;ctx.onkeydown=patient?e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ctx.onclick();}}:null;}
   const tb=document.getElementById("tbsync");if(tb){tb.disabled=S.syncing||!S.src;tb.classList.toggle("spin",!!S.syncing);}
-  const tm=document.getElementById("tbmsg");if(tm)tm.textContent=S.syncing?"Syncing…":S.loadedAt?"Synced "+S.loadedAt.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"";
+  const tm=document.getElementById("tbmsg");if(tm)tm.textContent=S.syncing?"Syncing…":S.loadedAt?"Synced":"";
   app.classList.toggle("fill",patient);document.body.classList.toggle("pt",patient);
   const pd0=document.getElementById("ptdlg"),pdTop=pd0?pd0.querySelector(".pid-b").scrollTop:0,pdFocus=pd0&&focus&&pd0.contains(document.activeElement)?focus:null,pdSel=pdFocus?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   app.replaceChildren(...[].concat(view).filter(Boolean));
@@ -1542,7 +1584,7 @@ const PAGES={new:"New notes",unsigned:"Unsigned notes",signed:"Signed notes"};
 const isLocked=n=>!!(n&&(n.sig||n.submitted));
 const noteStage=r=>{const n=S.notes[r.key];return !n?"new":n.submitted?"sub":"draft";};
 const stageLabel=n=>!n?"No order note":n.sig?"Signed":n.submitted?"Submitted to Drive":"Draft";
-const docStatus=n=>!n?"Not generated yet":n.sig?"Signed":n.submitted?"Not signed":"Draft, not signed";
+const docStatus=n=>!n?"Not generated yet":n.submitted?"Submitted":"Draft";
 function stageCounts(){const c={new:0,draft:0,sub:0,hist:0};S.rows.forEach(r=>{c[noteStage(r)]++;});return c;}
 function goPage(p){if((p==="unsigned"||p==="signed")&&!S.dv.busy&&(!S.dv.at||Date.now()-S.dv.at>60000))setTimeout(()=>loadDrive(true),0);S.addPt=null;S.multi=null;S.page=p;S.rowKey=null;S.edit=null;S.lim=200;if(p==="fac")S.tabFac=null;render();window.scrollTo(0,0);}
 function navNodes(){const c=S.ready?stageCounts():{new:0,draft:0,sub:0,hist:0};const item=(p,label,n,ic)=>h("button",{class:"nv",type:"button",title:label,"aria-current":String(S.page===p),onclick:()=>goPage(p)},h("span",{class:"ic","aria-hidden":"true",text:ic}),h("span",{class:"lb",text:label}),n!=null?h("i",{text:n.toLocaleString()}):null);
@@ -1561,7 +1603,7 @@ const who=()=>({at:new Date().toISOString(),by:S.me||""});
 function claimIssue(r,x){const k=claimChecks(r,x);if(k.empty)return {r,empty:true,list:[]};if(!k.missing)return null;const seen={};return {r,list:k.raw?["Claim text not checked off"]:k.items.filter(i=>!i.ok&&!seen[i.kind+i.code]&&(seen[i.kind+i.code]=1)).map(i=>i.kind+" "+i.code+(i.desc?"  "+i.desc:""))};}
 const procDone=r=>!!((S.procs[r.key]||{}).submitted);
 /* Submit sends one note, the one named, to its UNSIGNED folder in Drive and locks it. The order note and the procedure note are always separate files. */
-async function submitNotes(rows,sure){const stale=rows.filter(needsRegen);if(stale.length){regenPrompt(stale);return;}const ready=[];let skipped=0;rows.forEach(r=>{const x=S.notes[r.key];if(!x||x.submitted)return;if(!String(x.ci||"").replace(/\[PATIENT\]/g,"").trim()||!String(x.tr||"").trim()||!String(x.im||"").trim()){skipped++;return;}ready.push(r);});
+async function submitNotes(rows,sure){const stale=rows.filter(needsRegen);if(stale.length){regenPrompt(stale);return;}const noDx=rows.filter(lacksDx);if(noDx.length){dxPrompt(noDx);return;}const ready=[];let skipped=0;rows.forEach(r=>{const x=S.notes[r.key];if(!x||x.submitted)return;if(!String(x.ci||"").replace(/\[PATIENT\]/g,"").trim()||!String(x.tr||"").trim()||!String(x.im||"").trim()){skipped++;return;}ready.push(r);});
   if(!ready.length){toast(rows.length===1?(skipped?"The clinical rationale is not written yet.":"Nothing to submit."):"Nothing to submit"+(skipped?". "+skipped+" have no rationale yet":""));return;}
   const issues=sure?[]:ready.map(r=>claimIssue(r,S.notes[r.key])).filter(Boolean);if(issues.length){claimReminder(ready,issues,()=>submitNotes(rows,true));return;}
   await runSubmit("order",ready,skipped);}
@@ -1585,6 +1627,16 @@ function regenPrompt(rows){const old=document.getElementById("modal");if(old)old
     h("p",{class:"hint",text:can?"You can keep checking more items first. One regenerate picks up all of them.":"Asking Claude is not available in this view, so the note cannot be regenerated here. You can undo the checklist changes instead."}),
     h("div",{class:"bar",style:"margin-top:14px"},h("button",{class:"btn",type:"button",onclick:close},"Keep checking"),h("span",{class:"sp"}),undo,go)));
   document.body.append(ov);document.addEventListener("keydown",key);(can?go:undo).focus();}
+/* An order note with no ICD-10 diagnosis codes cannot be submitted. */
+function lacksDx(r){const n=S.notes[r.key];return !!n&&!isLocked(n)&&!noteIcd(r,n).length;}
+function dxPrompt(rows){const old=document.getElementById("modal");if(old)old.remove();const close=()=>{ov.remove();document.removeEventListener("keydown",key);},key=e=>{if(e.key==="Escape")close();};const one=rows.length===1;
+  const ok=h("button",{class:"btn pri",type:"button",onclick:close},"OK");
+  const ov=h("div",{class:"modal",id:"modal",role:"dialog","aria-modal":"true","aria-labelledby":"modal-t",onclick:e=>{if(e.target===ov)close();}},h("div",{class:"mbox"},h("h2",{id:"modal-t",text:"Diagnoses needed before submitting"}),
+    one?h("p",{text:"This order note has no ICD-10 diagnosis codes, so it was not submitted."})
+      :[h("p",{text:"These order notes have no ICD-10 diagnosis codes, so nothing was submitted:"}),h("ul",{class:"mlist"},rows.slice(0,12).map(r=>h("li",null,h("b",{text:r.name}),h("span",{text:"  "+r.test+" "+usDate(r.dos)}))),rows.length>12?h("li",{text:"and "+(rows.length-12)+" more"}):null)],
+    h("p",{class:"hint",text:"Add the codes under Diagnoses (ICD-10) in the note with the Edit button, one per line as code and description. Or fill the ICD columns in the billing sheet and sync."}),
+    h("div",{class:"bar",style:"margin-top:14px"},h("span",{class:"sp"}),ok)));
+  document.body.append(ov);document.addEventListener("keydown",key);ok.focus();}
 function claimReminder(ready,issues,go){const old=document.getElementById("modal");if(old)old.remove();const close=()=>{ov.remove();document.removeEventListener("keydown",key);},key=e=>{if(e.key==="Escape")close();};
   const one=ready.length===1,i0=issues[0],body=one?[h("p",{text:i0.empty?"The claim codes for this encounter are not entered, so the note could not be checked against the claim.":"These were billed on the claim but are not covered in this note:"}),i0.empty?null:h("ul",{class:"mlist"},i0.list.map(t=>h("li",{text:t})))]
     :[h("p",{text:issues.length+" of the "+ready.length+" notes you are submitting have claim codes that are not covered in the note or not entered:"}),h("ul",{class:"mlist"},issues.slice(0,12).map(x=>h("li",null,h("b",{text:x.r.name}),h("span",{text:"  "+x.r.test+" "+usDate(x.r.dos)+"  ·  "+(x.empty?"claim codes not entered":x.list.length+" not covered")}))),issues.length>12?h("li",{text:"and "+(issues.length-12)+" more"}):null)];
@@ -1607,7 +1659,7 @@ function zipLabel(kind){const f=S.lf,parts=[];if(f.fac!=="all")parts.push(facOf(
 function queueView(kind){const rows=queueRows(kind),f=S.lf,c=stageCounts(),b=S.batch,shown=rows.slice(0,S.lim),facs=facList(),total=kind==="new"?c.new+c.draft:c[kind],z=S.zip;
   const sel=(key,opts,label)=>h("select",{class:"edsel",style:"margin:0","aria-label":label,onchange:e=>{f[key]=e.target.value;S.lim=200;S.confirmUp=false;render();}},opts.map(x=>h("option",{value:x[0],selected:f[key]===x[0]?"":null,text:x[1]})));
   const sub={new:"Every encounter, at every facility, that still needs its order note written or submitted. Generate a note, review it, then submit it.",
-    sub:"Order notes that are submitted and ready to upload for the clinician's signature. Download them as PDFs, upload them to the clinician portal, then move them to Historical.",
+    sub:"Order notes that are submitted and ready to upload. Download them as PDFs, upload them to the clinician portal, then move them to Historical.",
     hist:"Notes that have been uploaded to the clinician portal, with when each one was moved here."}[kind];
   const body=[];if(S.dbNote)body.push(h("div",{class:"note warn",text:S.dbNote}));if(S.loadErr)body.push(h("div",{class:"note bad",text:driveMsg(S.loadErr)}));
   const filters=[sel("fac",[["all","All facilities"]].concat(facs.map(id=>[id,facOf(id).short])),"Facility"),
@@ -1645,7 +1697,7 @@ function queueView(kind){const rows=queueRows(kind),f=S.lf,c=stageCounts(),b=S.b
 /* ---------- sync ---------- */
 async function sync(fac){if(S.syncing||!S.src)return;S.syncing=true;S.syncMsg="";const before=new Set(S.rows.map(r=>r.key)),had=before.size;S.syncFac=fac||true;render();
   try{await loadDb();await loadClaims(true);await S.sheetsP;const fresh=S.rows.filter(r=>!before.has(r.key)&&(!fac||r.fac===fac)),need=S.rows.filter(r=>!S.notes[r.key]&&(!fac||r.fac===fac)).length;
-    S.syncMsg=S.loadErr?"Sync could not finish.":"Synced "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+". "+(had?fresh.length+" new encounter"+(fresh.length===1?"":"s")+" found. ":"")+need.toLocaleString()+(fac?" at "+facOf(fac).short:"")+" need an order note.";}
+    S.syncMsg=S.loadErr?"Sync could not finish.":"Synced. "+(had?fresh.length+" new encounter"+(fresh.length===1?"":"s")+" found. ":"")+need.toLocaleString()+(fac?" at "+facOf(fac).short:"")+" need an order note.";}
   catch(e){S.syncMsg="Sync could not finish.";}
   S.syncing=false;S.syncFac=false;render();}
 /* ---------- Google Drive: Clinical Notes / facility / date of service / patient ---------- */
@@ -1683,15 +1735,15 @@ function headBlock(fac,title,sub){return {t:"head",name:fac.name||"Facility",lin
 function orderInner(r,n,fac){const sub=t=>subTok(t,r),B=[{t:"h1",text:"Clinical rationale"}];
   [["ci","Clinical indication"],["tr","Testing ordered and rationale"],["im","Impact on management"]].forEach(s=>{B.push({t:"h2",text:s[1]});const ps=parasOf(sub(n[s[0]]));(ps.length?ps:["Not written yet."]).forEach(p=>B.push({t:"p",text:p}));});
   B.push({t:"h1",text:"Diagnoses (ICD-10)"});const icd=noteIcd(r,n);if(icd.length)icd.forEach(x=>B.push({t:"li",text:x.code+"   "+x.desc}));else B.push({t:"p",text:"No ICD-10 codes are listed for this encounter."});
-  B.push({t:"sig",text:sigLine(n)});if(noteDateLine("order",r))B.push({t:"h2",text:noteDateLine("order",r)});
+  if(noteDateLine("order",r))B.push({t:"h2",text:noteDateLine("order",r)});
   return B;}
-function orderBlocks(r,n,fac){return [headBlock(fac,"ORDER NOTE",docStatus(n)),{t:"kv",pairs:metaPairs(fac,r,true)},...orderInner(r,n,fac)];}
+function orderBlocks(r,n,fac){return [headBlock(fac,"ORDER NOTE",""),{t:"kv",pairs:metaPairs(fac,r,true)},...orderInner(r,n,fac)];}
 function procBlocks(r,n,fac){const t=procOf(r),B=[headBlock(fac,"PROCEDURE NOTE","Date of service "+usDate(r.dos)),{t:"kv",pairs:metaPairs(fac,r)},{t:"h2",text:"Chief Complaint: "+t.cc}];
   [["Subjective",t.s],["Objective",t.o],["Assessment & Plan",t.ap]].forEach(s=>{B.push({t:"h2",text:s[0]});parasOf(s[1]).forEach(p=>B.push({t:"p",text:p}));});
   if(cptFromClaim(r)){B.push({t:"h2",text:"Study components on the claim"});cptForRow(r).forEach(c=>B.push({t:"li",text:c.cpt+"   "+c.label}));}
   {const icd=noteIcd(r,n);B.push({t:"h2",text:"Diagnoses (ICD-10)"});if(icd.length)icd.forEach(x=>B.push({t:"li",text:x.code+"   "+x.desc}));else B.push({t:"p",text:"No ICD-10 codes are listed for this encounter."});}
-  B.push({t:"lines",items:["Performed by (Ancillary Care Specialist)","Date"]});if(noteDateLine("proc",r))B.push({t:"h2",text:noteDateLine("proc",r)});
-  if(t.edited)B.push({t:"small",text:"Standard wording edited by hand "+stamp(t.edited)+"."});
+  if(noteDateLine("proc",r))B.push({t:"h2",text:noteDateLine("proc",r)});
+
   B.push({t:"rule"},{t:"title",text:"ATTACHED ORDER NOTE",sub:docStatus(n)});
   if(n)B.push(...orderInner(r,n,fac));else B.push({t:"p",text:"No order note has been generated for this encounter."});
   return B;}

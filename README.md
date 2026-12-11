@@ -19,4 +19,4 @@ This repository holds a copy of the page that runs as a Claude artifact. The liv
 
 ## Snapshot
 
-Copied from artifact version `1796860790-7759` on 2026-12-09.
+Copied from artifact version `1796968207-e5cf` on 2026-12-11.
